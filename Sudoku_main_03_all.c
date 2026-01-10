@@ -25,7 +25,7 @@ static volatile uint8_t g_request = 0u;  // set by ISR
  * Set to 0u to use Approach A.
  * Set to 1u to use Approach B.
  */
-#define USE_APPROACH_B   1u
+#define USE_APPROACH_B   0u
 
 /* Struct for Approach A */
 struct targetSearchArea {
@@ -34,6 +34,20 @@ struct targetSearchArea {
     uint8_t col_init; /* starting column */
     uint8_t col_fin;  /* final column */
 };
+
+/*
+ * Sudoku initializer (valid base pattern)
+ * Fills the grid with a known valid 9x9 solution pattern.
+ */
+static void sudoku_init_valid_base(void)
+{
+    uint8_t r, c;
+    for (r = 0u; r < 9u; r++) {
+        for (c = 0u; c < 9u; c++) {
+            sudoku_array[r][c] = (uint8_t)(((r * 3u + (r / 3u) + c) % 9u) + 1u);
+        }
+    }
+}
 
 /*  Approach A: validity_check(area)  */
 /* Returns 1 if the area contains exactly digits 1..9 once each, else 0 */
